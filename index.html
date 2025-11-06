@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Connectify - Professional Social Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div id="app">
+    <!-- NAVBAR -->
+    <nav class="navbar" style="background-color: gold;">
+      <div class="container">
+        <div class="nav-brand"><i class="fas fa-heart"></i> Connectify</div>
+
+        <div class="nav-search">
+          <input type="text" placeholder="Search users and posts...">
+          <i class="fas fa-search"></i>
+        </div>
+
+        <div class="nav-links">
+          <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> <span>Home</span></a>
+          <a href="explore.html" class="nav-link"><i class="fas fa-hashtag"></i> <span>Explore</span></a>
+          <a href="message.html" class="nav-link"><i class="fas fa-envelope"></i> <span>Messages</span> <span class="notification-badge">3</span></a>
+          <a href="notification.html" class="nav-link"><i class="fas fa-bell"></i> <span>Notifications</span> <span class="notification-badge">5</span></a>
+          <a href="profile.html" class="nav-link"><i class="fas fa-user"></i> <span>Profile</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <section id="home" class="page active">
+        <div class="container">
+          <button class="mobile-menu-toggle" id="mobileMenuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+
+          <div class="feed-layout">
+            <!-- LEFT SIDEBAR -->
+            <aside class="sidebar-left" id="sidebarLeft">
+              <div class="user-card card">
+                <img src="q.jpeg" class="profile-avatar">
+                <h3>Wahaj</h3>
+                <p class="muted">@wahaj · Web Developer</p>
+
+                <div class="user-stats">
+                  <div class="stat"><strong>245</strong><span>Posts</span></div>
+                  <div class="stat"><strong>1.2K</strong><span>Followers</span></div>
+                  <div class="stat"><strong>356</strong><span>Following</span></div>
+                </div>
+              </div>
+
+              <div class="trending-topics card">
+                <h4>Trending Topics</h4>
+                <div class="topic">#WebDevelopment</div>
+                <div class="topic">#JavaScript</div>
+                <div class="topic">#ReactJS</div>
+                <div class="topic">#Programming</div>
+                <div class="topic">#TechNews</div>
+                <div class="topic">#AI</div>
+              </div>
+            </aside>
+
+            <!-- FEED (CENTER) -->
+            <div class="main-feed">
+              <div class="create-post card" id="postForm">
+                <div class="post-input">
+                  <img src="q.jpeg" class="profile-avatar">
+                  <input type="text" id="postContent" placeholder="What's on your mind?">
+                </div>
+
+                <div class="post-actions">
+                  <button class="action-btn" data-type="photo"><i class="fas fa-image"></i> Photo</button>
+                  <button class="action-btn" data-type="video"><i class="fas fa-video"></i> Video</button>
+                  <button class="action-btn" data-type="poll"><i class="fas fa-chart-bar"></i> Poll</button>
+                  <button id="publishPost" class="publish-btn">Post</button>
+                </div>
+              </div>
+
+              <!-- POST 1 -->
+              <div class="post-card">
+                <div class="post-header">
+                  <img src="q.jpeg" class="avatar">
+                  <div>
+                    <h3 class="user-name">Wahaj Rana</h3>
+                    <p class="time">2 hours ago</p>
+                  </div>
+                </div>
+
+                <p class="post-content">
+                  Just launched my new portfolio website! Built with React and Node.js. So excited to share my work with the world! 🚀
+                </p>
+
+                <div class="post-footer">
+                  <span>❤️ 45 Likes</span>
+                  <span>💬 12 Comments</span>
+                  <span>🔄 3 Shares</span>
+                </div>
+              </div>
+
+              <!-- POST 2 -->
+              <div class="post-card">
+                <div class="post-header">
+                  <img src="1.jpeg" class="avatar">
+                  <div>
+                    <h3 class="user-name">Bilal</h3>
+                    <p class="time">4 hours ago</p>
+                  </div>
+                </div>
+
+                <p class="post-content">
+                  Beautiful day for coding in the park! ☀️ Working on some exciting new features for our app. Sometimes a change of scenery really boosts creativity!
+                </p>
+
+                <div class="post-footer">
+                  <span>❤️ 23 Likes</span>
+                  <span>💬 5 Comments</span>
+                  <span>🔄 1 Shares</span>
+                </div>
+              </div>
+
+              <!-- POST 3 -->
+              <div class="post-card">
+                <div class="post-header">
+                  <img src="w.png" class="avatar">
+                  <div>
+                    <h3 class="user-name">Sarah</h3>
+                    <p class="time">6 hours ago</p>
+                  </div>
+                </div>
+
+                <p class="post-content">
+                  Just completed an advanced React course! Learned so much about hooks, context, and performance optimization. What's your favorite React feature? 🤔
+                </p>
+
+                <div class="post-footer">
+                  <span>❤️ 67 Likes</span>
+                  <span>💬 18 Comments</span>
+                  <span>🔄 4 Shares</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="sidebar-right">
+              <div class="suggested-users card">
+                <h4>Suggested Friends</h4>
+
+                <div class="user-suggestion">
+                  <img src="person.png">
+                  <div class="user-info">
+                    <strong>Ahmad</strong>
+                    <span class="muted">@ahmad</span>
+                  </div>
+                  <button class="follow-btn">Follow</button>
+                </div>
+
+                <div class="user-suggestion">
+                  <img src="1.jpeg">
+                  <div class="user-info">
+                    <strong>Omer</strong>
+                    <span class="muted">@omer</span>
+                  </div>
+                  <button class="follow-btn">Follow</button>
+                </div>
+
+                <div class="user-suggestion">
+                  <img src="w.png">
+                  <div class="user-info">
+                    <strong>Fatima</strong>
+                    <span class="muted">@fatima</span>
+                  </div>
+                  <button class="follow-btn">Follow</button>
+                </div>
+              </div>
+
+              <div class="online-users card">
+                <h4>Online Now</h4>
+                <div class="online-user">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face">
+                  <span class="online-dot"></span>
+                </div>
+
+                <div class="online-user">
+                  <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=80&h=80&fit=crop&crop=face">
+                  <span class="online-dot"></span>
+                </div>
+
+                <div class="online-user">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face">
+                  <span class="online-dot"></span>
+                </div>
+
+                <div class="online-user">
+                  <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=80&h=80&fit=crop&crop=face">
+                  <span class="online-dot"></span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div>© 2025 Connectify - Professional Social Platform</div>
+        <div class="muted">Built with Excellence • Premium Theme</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Mobile menu toggle
+      const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+      const sidebarLeft = document.getElementById('sidebarLeft');
+      
+      if (mobileMenuToggle) {
+        mobileMenuToggle.addEventListener('click', function() {
+          sidebarLeft.classList.toggle('active');
+        });
+      }
+      
+      // Post creation functionality
+      const publishBtn = document.getElementById('publishPost');
+      const postContent = document.getElementById('postContent');
+      
+      if (publishBtn) {
+        publishBtn.addEventListener('click', function() {
+          if (postContent.value.trim() !== '') {
+            alert('Post published: ' + postContent.value);
+            postContent.value = '';
+          } else {
+            alert('Please write something to post!');
+          }
+        });
+      }
+      
+      // Follow button functionality
+      const followButtons = document.querySelectorAll('.follow-btn');
+      
+      followButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          if (this.textContent === 'Follow') {
+            this.textContent = 'Following';
+            this.style.backgroundColor = '#27ae60';
+          } else {
+            this.textContent = 'Follow';
+            this.style.backgroundColor = '#3498db';
+          }
+        });
+      });
+      
+      // Like functionality
+      const likeSpans = document.querySelectorAll('.post-footer span:first-child');
+      
+      likeSpans.forEach(span => {
+        span.addEventListener('click', function() {
+          const currentText = this.textContent;
+          const likeCount = parseInt(currentText.match(/\d+/)[0]);
+          
+          if (currentText.includes('❤️')) {
+            this.textContent = `🤍 ${likeCount - 1} Likes`;
+          } else {
+            this.textContent = `❤️ ${likeCount + 1} Likes`;
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

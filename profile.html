@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connectify - Profile</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar" style="background-color: gold;">
+    <div class="container">
+      <div class="nav-brand"><i class="fas fa-heart"></i> Connectify</div>
+      <div class="nav-search">
+        <input type="text" placeholder="Search users and posts...">
+        <i class="fas fa-search"></i>
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link"><i class="fas fa-home"></i> <span>Home</span></a>
+        <a href="explore.html" class="nav-link"><i class="fas fa-hashtag"></i> <span>Explore</span></a>
+        <a href="message.html" class="nav-link"><i class="fas fa-envelope"></i> <span>Messages</span> <span class="notification-badge">3</span></a>
+        <a href="notification.html" class="nav-link"><i class="fas fa-bell"></i> <span>Notifications</span> <span class="notification-badge">5</span></a>
+        <a href="profile.html" class="nav-link active"><i class="fas fa-user"></i> <span>Profile</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Profile Header Section -->
+  <header class="profile-header">
+    <div class="profile-info">
+      <img class="profile-avatar"
+        src="q.jpeg"
+        alt="Rana Wahaj">
+
+      <h2>RANA WAHAJ</h2>
+      <p class="username">@ranawahaj</p>
+      <p class="bio">Web Developer | React Enthusiast | Open Source Contributor | Passionate about creating beautiful and functional web experiences</p>
+
+      <div class="stats">
+        <span><strong>245</strong> Posts</span>
+        <span><strong>1.2K</strong> Followers</span>
+        <span><strong>356</strong> Following</span>
+      </div>
+
+      <button class="edit-btn"><i class="fa-solid fa-pen"></i> Edit Profile</button>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <section class="tabs">
+    <button class="tab active">Posts</button>
+    <button class="tab">Media</button>
+    <button class="tab">Likes</button>
+    <button class="tab">Saved</button>
+  </section>
+
+  <!-- Posts Container -->
+  <section class="posts-container">
+    <div class="post">
+      <p>🚀 Just completed a new React project! Built a responsive dashboard with real-time analytics and interactive charts. So excited to share the code soon!</p>
+      <span class="time">1 hour ago</span>
+      <div class="post-actions">
+        <button class="post-action"><i class="far fa-heart"></i> 24</button>
+        <button class="post-action"><i class="far fa-comment"></i> 8</button>
+        <button class="post-action"><i class="far fa-share-square"></i> Share</button>
+      </div>
+    </div>
+
+    <div class="post">
+      <p>✨ Working on a new open-source contribution to a popular UI library. It's amazing how much you can learn by contributing to community projects!</p>
+      <span class="time">5 hours ago</span>
+      <div class="post-actions">
+        <button class="post-action"><i class="far fa-heart"></i> 42</button>
+        <button class="post-action"><i class="far fa-comment"></i> 15</button>
+        <button class="post-action"><i class="far fa-share-square"></i> Share</button>
+      </div>
+    </div>
+
+    <div class="post">
+      <p>💡 Just attended an amazing webinar about modern CSS techniques. Flexbox and Grid have completely changed how I approach layouts. What's your favorite CSS feature?</p>
+      <span class="time">1 day ago</span>
+      <div class="post-actions">
+        <button class="post-action"><i class="far fa-heart"></i> 67</button>
+        <button class="post-action"><i class="far fa-comment"></i> 23</button>
+        <button class="post-action"><i class="far fa-share-square"></i> Share</button>
+      </div>
+    </div>
+
+    <div class="post">
+      <p>📚 Started learning TypeScript this week. The type safety is a game-changer for large projects. Any tips for someone transitioning from JavaScript?</p>
+      <span class="time">2 days ago</span>
+      <div class="post-actions">
+        <button class="post-action"><i class="far fa-heart"></i> 89</button>
+        <button class="post-action"><i class="far fa-comment"></i> 31</button>
+        <button class="post-action"><i class="far fa-share-square"></i> Share</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>© 2025 Connectify - Professional Social Platform</div>
+      <div class="muted">Built with Excellence • Premium Theme</div>
+    </div>
+  </footer>
+
+  <script>
+    // Tab functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const tabs = document.querySelectorAll('.tab');
+      
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          // Remove active class from all tabs
+          tabs.forEach(t => t.classList.remove('active'));
+          
+          // Add active class to clicked tab
+          this.classList.add('active');
+          
+          // In a real app, you would load different content based on the tab
+          console.log(`Switched to ${this.textContent} tab`);
+        });
+      });
+      
+      // Edit profile button functionality
+      const editBtn = document.querySelector('.edit-btn');
+      
+      if (editBtn) {
+        editBtn.addEventListener('click', function() {
+          alert('Edit profile functionality would open here in a real application');
+        });
+      }
+      
+      // Post action functionality
+      const postActions = document.querySelectorAll('.post-action');
+      
+      postActions.forEach(action => {
+        action.addEventListener('click', function() {
+          const icon = this.querySelector('i');
+          
+          // Toggle like button
+          if (icon.classList.contains('fa-heart')) {
+            if (icon.classList.contains('far')) {
+              icon.classList.remove('far');
+              icon.classList.add('fas');
+              icon.style.color = '#e74c3c';
+              
+              // Increment like count
+              const currentText = this.textContent;
+              const newCount = parseInt(currentText.match(/\d+/)[0]) + 1;
+              this.textContent = currentText.replace(/\d+/, newCount);
+            } else {
+              icon.classList.remove('fas');
+              icon.classList.add('far');
+              icon.style.color = '';
+              
+              // Decrement like count
+              const currentText = this.textContent;
+              const newCount = parseInt(currentText.match(/\d+/)[0]) - 1;
+              this.textContent = currentText.replace(/\d+/, newCount);
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

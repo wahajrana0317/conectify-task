@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connectify - Notifications</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="notification.css">
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar" style="background-color: gold;">
+    <div class="container">
+      <div class="nav-brand"><i class="fas fa-heart"></i> Connectify</div>
+      <div class="nav-search">
+        <input type="text" placeholder="Search users and posts...">
+        <i class="fas fa-search"></i>
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link"><i class="fas fa-home"></i> <span>Home</span></a>
+        <a href="explore.html" class="nav-link"><i class="fas fa-hashtag"></i> <span>Explore</span></a>
+        <a href="message.html" class="nav-link"><i class="fas fa-envelope"></i> <span>Messages</span> <span class="notification-badge">3</span></a>
+        <a href="notification.html" class="nav-link active"><i class="fas fa-bell"></i> <span>Notifications</span> <span class="notification-badge">5</span></a>
+        <a href="profile.html" class="nav-link"><i class="fas fa-user"></i> <span>Profile</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Notifications Section -->
+  <section class="notifications-section container" >
+    <h2 class="title">Notifications</h2>
+
+    <button class="mark-read">Mark All as Read</button>
+
+    <div class="notifications-list">
+      <!-- Unread Notification -->
+      <div class="notification unread">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Omar" />
+        <div class="details">
+          <strong>Omar</strong> liked your post about web development trends.
+          <span>2m ago</span>
+          <div class="notification-actions">
+            <button class="notification-action">View Post</button>
+            <button class="notification-action primary">Follow Back</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unread Notification -->
+      <div class="notification unread">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Ahmad" />
+        <div class="details">
+          <strong>Ahmad</strong> started following you.
+          <span>15m ago</span>
+          <div class="notification-actions">
+            <button class="notification-action">View Profile</button>
+            <button class="notification-action primary">Follow Back</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Read Notification -->
+      <div class="notification">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Bilal" />
+        <div class="details">
+          <strong>Bilal</strong> commented on your post: "Great insights! I completely agree with your perspective."
+          <span>30m ago</span>
+          <div class="notification-actions">
+            <button class="notification-action">View Post</button>
+            <button class="notification-action">Reply</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Read Notification -->
+      <div class="notification">
+        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face" alt="Sarah" />
+        <div class="details">
+          <strong>Sarah</strong> mentioned you in a comment.
+          <span>1h ago</span>
+          <div class="notification-actions">
+            <button class="notification-action">View Mention</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Read Notification -->
+      <div class="notification">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Mike" />
+        <div class="details">
+          <strong>Mike</strong> shared your post with his network.
+          <span>2h ago</span>
+          <div class="notification-actions">
+            <button class="notification-action">View Post</button>
+            <button class="notification-action primary">Thank</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Read Notification -->
+      <div class="notification" >
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="Connectify Team" />
+        <div class="details">
+          <strong>Connectify Team</strong> posted: "New features are coming next week! Stay tuned for updates."
+          <span>5h ago</span>
+          <div class="notification-actions">
+            <button class="notification-action">Learn More</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" style="background-color: #363031;" >
+    <div class="footer-inner">
+      <div>© 2025 Connectify - Professional Social Platform</div>
+      <div class="muted">Built with Excellence • Premium Theme</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mark all as read functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const markReadButton = document.querySelector('.mark-read');
+      const notifications = document.querySelectorAll('.notification');
+      const notificationBadge = document.querySelector('.nav-link.active .notification-badge');
+      
+      if (markReadButton) {
+        markReadButton.addEventListener('click', function() {
+          notifications.forEach(notification => {
+            notification.classList.remove('unread');
+          });
+          
+          // Update notification badge count
+          if (notificationBadge) {
+            notificationBadge.textContent = '0';
+          }
+          
+          // Show confirmation
+          markReadButton.textContent = 'All Notifications Marked as Read';
+          markReadButton.style.backgroundColor = '#27ae60';
+          setTimeout(() => {
+            markReadButton.textContent = 'Mark All as Read';
+            markReadButton.style.backgroundColor = '#3498db';
+          }, 2000);
+        });
+      }
+      
+      // Add click functionality to notifications
+      notifications.forEach(notification => {
+        notification.addEventListener('click', function(e) {
+          // Don't trigger if action buttons were clicked
+          if (!e.target.classList.contains('notification-action')) {
+            this.classList.remove('unread');
+            
+            // Update unread count
+            const unreadNotifications = document.querySelectorAll('.notification.unread').length;
+            if (notificationBadge) {
+              notificationBadge.textContent = unreadNotifications;
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

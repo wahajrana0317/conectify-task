@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connectify - Messages</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="message.css">
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar" style="background-color: gold;">
+    <div class="container">
+      <div class="nav-brand"><i class="fas fa-heart"></i> Connectify</div>
+      <div class="nav-search">
+        <input type="text" placeholder="Search users and posts...">
+        <i class="fas fa-search"></i>
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link"><i class="fas fa-home"></i> <span>Home</span></a>
+        <a href="explore.html" class="nav-link"><i class="fas fa-hashtag"></i> <span>Explore</span></a>
+        <a href="message.html" class="nav-link active"><i class="fas fa-envelope"></i> <span>Messages</span> <span class="notification-badge">3</span></a>
+        <a href="notification.html" class="nav-link"><i class="fas fa-bell"></i> <span>Notifications</span> <span class="notification-badge">5</span></a>
+        <a href="profile.html" class="nav-link"><i class="fas fa-user"></i> <span>Profile</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Messages Layout -->
+  <section class="messages-layout">
+    <!-- Sidebar -->
+    <div class="conversation-list active">
+      <h3>Chats</h3>
+
+      <div class="conversation active">
+        <img src="w.png" alt="Bilal" />
+        <div>
+          <strong>Bilal</strong>
+          <p>Hey! How are you?</p>
+        </div>
+      </div>
+
+      <div class="conversation">
+        <img src="download 1.png" alt="Omer" />
+        <div>
+          <strong>Omer</strong>
+          <p>Let's meet tomorrow...</p>
+        </div>
+      </div>
+
+      <div class="conversation">
+        <img src="person.png" alt="Ahmad" />
+        <div>
+          <strong>Ahmad</strong>
+          <p>I sent you the files...</p>
+        </div>
+      </div>
+      
+      <div class="conversation">
+        <img src="3.jpeg" alt="Sarah" />
+        <div>
+          <strong>Sarah</strong>
+          <p>Are we still on for Friday?</p>
+        </div>
+      </div>
+      
+      <div class="conversation">
+        <img src="1.jpeg" alt="Mike" />
+        <div>
+          <strong>Mike</strong>
+          <p>Thanks for your help with the project!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Window -->
+    <div class="chat-window">
+      <div class="chat-header">
+        <button class="conversation-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <img src="q.jpeg" alt="Wahaj">
+        <strong>Wahaj</strong>
+      </div>
+
+      <div class="chat-messages">
+        <div class="message received">Hey there! How's it going?</div>
+        <div class="message sent">I'm good! Working on my project.</div>
+        <div class="message received">Wow, that's great 🔥</div>
+        <div class="message sent">Yeah, I'm almost done with the frontend.</div>
+        <div class="message received">Can you share some screenshots?</div>
+        <div class="message sent">Sure, I'll send them over in a bit.</div>
+        <div class="message received">Perfect, looking forward to it!</div>
+        <div class="message sent">By the way, are you free for a quick call tomorrow?</div>
+        <div class="message received">Yes, afternoon works for me. Let's connect then.</div>
+      </div>
+
+      <div class="chat-input">
+        <input type="text" placeholder="Type a message...">
+        <button><i class="fa-solid fa-paper-plane"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>© 2025 Connectify - Professional Social Platform</div>
+      <div class="muted">Built with Excellence • Premium Theme</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile conversation list toggle functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const conversationToggle = document.querySelector('.conversation-toggle');
+      const conversationList = document.querySelector('.conversation-list');
+      const chatWindow = document.querySelector('.chat-window');
+      const conversations = document.querySelectorAll('.conversation');
+      
+      if (conversationToggle) {
+        conversationToggle.addEventListener('click', function() {
+          conversationList.classList.toggle('active');
+          chatWindow.classList.toggle('full');
+        });
+      }
+      
+      // Conversation selection on mobile
+      conversations.forEach(conversation => {
+        conversation.addEventListener('click', function() {
+          if (window.innerWidth <= 768) {
+            conversationList.classList.remove('active');
+            chatWindow.classList.remove('full');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
